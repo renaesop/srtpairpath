@@ -1,8 +1,4 @@
 options(
-  link: {
-    "js": {
-      "exports": [ "audit" ],
-      "format": "esm",
-    },
-  },
+  pkgtype: { "kind": "foreign_library" },
+  link: { "js": { "format": "esm" } },
 )
