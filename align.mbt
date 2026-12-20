@@ -1,6 +1,7 @@
 ///|
+/// One step along the monotone path. Gaps have no time deltas.
 #derive(ToJson)
-priv struct Pair {
+pub struct Pair {
   kind : String
   left : Array[Int32]
   right : Array[Int32]
@@ -10,8 +11,9 @@ priv struct Pair {
 }
 
 ///|
+/// All parsed segments and the review path. Check errors before using pairs.
 #derive(ToJson)
-priv struct Audit {
+pub struct Audit {
   source : Array[Cue]
   target : Array[Cue]
   errors : Array[Problem]
@@ -151,7 +153,9 @@ fn align(
 }
 
 ///|
-fn inspect_tracks(
+/// Compare raw SRT tracks. Positive offset means target lags behind source.
+/// A tolerance limits warnings but does not change the optimal path.
+pub fn inspect_tracks(
   left : String,
   right : String,
   offset_ms : Int32,

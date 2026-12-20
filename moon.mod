@@ -1,4 +1,4 @@
-name = "renaesop/cueweave"
+name = "renaesop/srtpairpath"
 
 version = "0.1.0"
 

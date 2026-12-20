@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync,statSync } from 'node:fs'
-import { audit } from './_build/js/release/build/cueweave.js'
-const usage='node cueweave.mjs source.srt target.srt [target-delay-ms] [tolerance-ms]'
+import { audit } from './_build/js/release/build/srtpairpath.js'
+const usage='node srtpairpath.mjs source.srt target.srt [target-delay-ms] [tolerance-ms]'
 function read(p) {
   if (statSync(p).size>8000000) throw Error('file exceeds 8 MB')
   return new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(p))

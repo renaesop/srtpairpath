@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "renaesop/srtpairpath"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn audit(String, String, Int32, Int32) -> String
+
+pub fn inspect_tracks(String, String, Int32, Int32) -> Audit
+
+// Errors
+
+// Types and methods
+#derive(@json.ToJson)
+pub struct Audit {
+  source : Array[Cue]
+  target : Array[Cue]
+  errors : Array[Problem]
+  pairs : Array[Pair]
+  offset_ms : Int32
+  cost : Int32
+}
+
+#derive(@json.ToJson)
+pub struct Cue {
+  id : Int32
+  start : Int32
+  stop : Int32
+  text : String
+}
+
+#derive(@json.ToJson)
+pub struct Pair {
+  kind : String
+  left : Array[Int32]
+  right : Array[Int32]
+  start_delta_ms : Int32?
+  end_delta_ms : Int32?
+  review : Bool
+}
+
+#derive(@json.ToJson)
+pub struct Problem {
+  track : String
+  line : Int32
+  reason : String
+}
+
+// Type aliases
+
+// Traits

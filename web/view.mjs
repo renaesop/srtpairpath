@@ -111,7 +111,7 @@ el('reset').onclick=reset
 el('download').onclick=()=>{
   if(!result)return
   const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
-  const a=document.createElement('a');a.href=url;a.download='cueweave-review.json';a.click()
+  const a=document.createElement('a');a.href=url;a.download='srtpairpath-review.json';a.click()
   setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 reset()

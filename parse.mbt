@@ -1,6 +1,7 @@
 ///|
+/// A source segment with its original identifier and interval in milliseconds.
 #derive(ToJson)
-priv struct Cue {
+pub struct Cue {
   id : Int32
   start : Int32
   stop : Int32
@@ -8,8 +9,9 @@ priv struct Cue {
 }
 
 ///|
+/// A parse error with a 1-based line number, or line zero for a global limit.
 #derive(ToJson)
-priv struct Problem {
+pub struct Problem {
   track : String
   line : Int32
   reason : String

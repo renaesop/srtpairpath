@@ -1,5 +1,5 @@
 // Independent oracle: enumerate legal full partitions, no dynamic programming.
-import { audit } from '../_build/js/release/build/cueweave.js'
+import { audit } from '../_build/js/release/build/srtpairpath.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'

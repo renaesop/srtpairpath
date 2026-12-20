@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>CueWeave · 双语字幕校对</title>
+<title>SrtPairPath · 双语字幕校对</title>
 <style>
 :root{--ink:#182d36;--muted:#596c76;--accent:#126455;--line:#dbe3e3;--warm:#a33e12;--bg:#f4f7f6;--purple:#5b59ac;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}main,header{width:min(1110px,92%);margin:auto}header,.row,.filters,.brand,.controls,.scale{display:flex;align-items:center;gap:12px}header,.row,.scale{justify-content:space-between}header{height:74px;border-bottom:1px solid var(--line)}.brand{font-size:21px;letter-spacing:-.8px;font-weight:750}.badge{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:var(--ink)}
@@ -19,7 +19,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ea9a46;outline-offse
 @media(max-width:760px){header{height:62px}.inputs{grid-template-columns:1fr;padding:14px;gap:8px}.controls{padding:0 14px 14px;gap:9px}.controls input{width:73px}.hint{width:100%}.controls button{margin:0}.intro{align-items:start;flex-direction:column;margin:22px 0 16px;gap:14px}.resultbar{flex-wrap:wrap;gap:7px}.line{display:block;padding:15px 16px}.line>div+div{margin-top:11px}.head{display:none}.time{font-size:11px;margin:0 0 3px}.delta{display:inline;margin-left:8px}.line>div:nth-child(2){border-left:3px solid #b7affc;padding-left:10px}.line>div:first-child{border-left:3px solid #75dabe;padding-left:10px}#timing{padding:16px 14px}.metrics{flex-wrap:wrap;gap:5px}.scale{font-size:10px}.brand{font-size:19px}.offline{font-size:12px}.file{font-size:13px}.filters button{padding:6px 8px}}
 </style></head>
 <body>
-<header><div class="brand"><span class="badge"><svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path d="M5 11h11m5 0h6M5 21h5m5 0h12" stroke="#76e4c3" stroke-width="4" stroke-linecap="round"/><path d="M19 5l-6 22" stroke="#ddd8ff" stroke-width="2"/></svg></span>CueWeave</div><div class="offline">离线运行 · 文件不上传</div></header>
+<header><div class="brand"><span class="badge"><svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path d="M5 11h11m5 0h6M5 21h5m5 0h12" stroke="#76e4c3" stroke-width="4" stroke-linecap="round"/><path d="M19 5l-6 22" stroke="#ddd8ff" stroke-width="2"/></svg></span>SrtPairPath</div><div class="offline">离线运行 · 文件不上传</div></header>
 <main>
 <div class="intro row"><div><h1>双语字幕校对</h1><p class="muted">选择两份 UTF-8 编码的 SRT 文件，按时间匹配原文与译文。</p></div><button class="main" id="download">导出 JSON 报告 ↓</button></div>
 <section class="panel" aria-label="字幕设置">
