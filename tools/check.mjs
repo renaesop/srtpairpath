@@ -61,3 +61,13 @@ assert.ok(result.pairs.every(p=>!p.review))
 const huge=toSrt(track(2000))
 assert.equal(report(huge,huge).errors[0].reason,'matrix_limit')
 console.log(JSON.stringify({example:'passed',seed:80224,comparisons:count,enumeratedPaths:paths,longTrackPairs:result.pairs.length,runtimeMs,overLimitRejected:true}))
+
+import { reviewSheet } from '../web/markers.mjs'
+const sheet=reviewSheet(example).trimEnd().split('\r\n')
+assert.equal(sheet.length,5)
+assert.equal(sheet[1],'split\t2\t\t12\t13\t3000\t3000\t0\t0\t0')
+assert.equal(sheet[2],'source_only\t3\t\t\t\t6700\t\t0\t\t')
+assert.equal(sheet[4],'time_shift\t6\t\t15\t\t12100\t12500\t0\t400\t390')
+assert.ok(!reviewSheet(report(load('en').replace('early','=BAD_COLUMN'), '')).includes('BAD_COLUMN'))
+assert.equal(reviewSheet(report(text,text)).trim().split('\n').length,1)
+assert.throws(()=>reviewSheet(report('invalid','')))

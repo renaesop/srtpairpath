@@ -39,7 +39,7 @@ function paint(){
   el('where').textContent=(page+1)+' / '+Math.ceil(rows.length/size)
 }
 function fail(text){
-  el('offer').hidden=true;result=null; el('timing').hidden=true;el('download').disabled=true
+  el('offer').hidden=true;result=null; el('timing').hidden=true;el('sheet').disabled=el('download').disabled=true
   el('error').textContent=text;el('error').hidden=false;paint()
 }
 function run(){
@@ -55,7 +55,7 @@ function run(){
   const proposed=result.suggested_delay_ms
   el('offer').hidden=proposed==null || off===proposed
   el('apply').textContent='试用延迟 '+proposed+' 毫秒'
-  el('download').disabled=false;el('error').hidden=true;el('timing').hidden=false
+  el('sheet').disabled=el('download').disabled=false;el('error').hidden=true;el('timing').hidden=false
   const {source,target,pairs}=result
   indexA=new Map(source.map(row=>[row.id,row]));indexB=new Map(target.map(row=>[row.id,row]))
   el('counts').textContent='原文 '+source.length+' 条  ·  译文 '+target.length+' 条  ·  '
@@ -105,7 +105,7 @@ for(const k of ['A','B']){
   }
 }
 for(const k of ['offset','limit']) el(k).oninput=()=>{
-  el('offer').hidden=true;el('download').disabled=true;clearTimeout(delayTimer);delayTimer=setTimeout(run,180)
+  el('offer').hidden=true;el('sheet').disabled=el('download').disabled=true;clearTimeout(delayTimer);delayTimer=setTimeout(run,180)
 }
 el('all').onclick=()=>{only=false;page=0;paint()}
 el('warnings').onclick=()=>{only=true;page=0;paint()}
@@ -116,10 +116,15 @@ el('apply').onclick=()=>{
   run()
 }
 el('reset').onclick=reset
-el('download').onclick=()=>{
+function downloadReview(sheet){
   if(!result)return
-  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
-  const a=document.createElement('a');a.href=url;a.download='srtpairpath-review.json';a.click()
+  const content=sheet?reviewSheet(result):JSON.stringify(result,null,2)
+  const type=sheet?'text/tab-separated-values;charset=utf-8':'application/json'
+  const url=URL.createObjectURL(new Blob([content],{type}))
+  const a=document.createElement('a');a.href=url
+  a.download='srtpairpath-review.'+(sheet?'tsv':'json');a.click()
   setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
+el('download').onclick=()=>downloadReview(false)
+el('sheet').onclick=()=>downloadReview(true)
 reset()
