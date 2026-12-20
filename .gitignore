@@ -3,3 +3,4 @@ target/
 .DS_Store
 review.json
 *.srt.local
+dist/
