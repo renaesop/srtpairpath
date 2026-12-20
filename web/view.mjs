@@ -39,7 +39,7 @@ function paint(){
   el('where').textContent=(page+1)+' / '+Math.ceil(rows.length/size)
 }
 function fail(text){
-  result=null; el('timing').hidden=true;el('download').disabled=true
+  el('offer').hidden=true;result=null; el('timing').hidden=true;el('download').disabled=true
   el('error').textContent=text;el('error').hidden=false;paint()
 }
 function run(){
@@ -52,6 +52,9 @@ function run(){
   if(result.errors.length){
     fail(result.errors.slice(0,10).map(e=>(e.line?(e.track==='source'?'原文':'译文')+'第 '+e.line+' 行 · ':'')+issues[e.reason]).join('\n'));return
   }
+  const proposed=result.suggested_delay_ms
+  el('offer').hidden=proposed==null || off===proposed
+  el('apply').textContent='试用延迟 '+proposed+' 毫秒'
   el('download').disabled=false;el('error').hidden=true;el('timing').hidden=false
   const {source,target,pairs}=result
   indexA=new Map(source.map(row=>[row.id,row]));indexB=new Map(target.map(row=>[row.id,row]))
@@ -102,11 +105,16 @@ for(const k of ['A','B']){
   }
 }
 for(const k of ['offset','limit']) el(k).oninput=()=>{
-  el('download').disabled=true;clearTimeout(delayTimer);delayTimer=setTimeout(run,180)
+  el('offer').hidden=true;el('download').disabled=true;clearTimeout(delayTimer);delayTimer=setTimeout(run,180)
 }
 el('all').onclick=()=>{only=false;page=0;paint()}
 el('warnings').onclick=()=>{only=true;page=0;paint()}
 for(const k of ['prev','next'])el(k).onclick=()=>{page+=k==='next'?1:-1;paint();el('lines').scrollIntoView()}
+el('apply').onclick=()=>{
+  if(result?.suggested_delay_ms==null)return
+  el('offset').value=result.suggested_delay_ms
+  run()
+}
 el('reset').onclick=reset
 el('download').onclick=()=>{
   if(!result)return

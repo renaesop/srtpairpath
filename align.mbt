@@ -20,6 +20,7 @@ pub struct Audit {
   pairs : Array[Pair]
   offset_ms : Int32
   cost : Int32
+  suggested_delay_ms : Int32?
 }
 
 ///|
@@ -174,6 +175,7 @@ pub fn inspect_tracks(
       pairs: [],
       offset_ms,
       cost: 0,
+      suggested_delay_ms: None,
     }
   }
   let a = read_track(left, "source")
@@ -190,10 +192,26 @@ pub fn inspect_tracks(
     errors.push({ track: "both", line: 0, reason: "matrix_limit", })
   }
   if errors.length() > 0 {
-    return { source, target, errors, pairs: [], offset_ms, cost: 0, }
+    return {
+      source,
+      target,
+      errors,
+      pairs: [],
+      offset_ms,
+      cost: 0,
+      suggested_delay_ms: None,
+    }
   }
   let (cost, pairs) = align(source, target, offset_ms, tolerance_ms)
-  { source, target, errors, pairs, offset_ms, cost, }
+  {
+    source,
+    target,
+    errors,
+    pairs,
+    offset_ms,
+    cost,
+    suggested_delay_ms: suggest_delay(source, target),
+  }
 }
 
 ///|

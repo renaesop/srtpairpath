@@ -10,6 +10,8 @@ pub fn audit(String, String, Int32, Int32) -> String
 
 pub fn inspect_tracks(String, String, Int32, Int32) -> Audit
 
+pub fn suggest_delay(Array[Cue], Array[Cue]) -> Int32?
+
 // Errors
 
 // Types and methods
@@ -21,6 +23,7 @@ pub struct Audit {
   pairs : Array[Pair]
   offset_ms : Int32
   cost : Int32
+  suggested_delay_ms : Int32?
 }
 
 #derive(@json.ToJson)
