@@ -20,10 +20,8 @@ pub fn suggest_delay(source : Array[Cue], target : Array[Cue]) -> Int32? {
   for duration, start in left {
     if start >= 0 {
       if right.get(duration) is Some(t) && t >= 0 {
-        let shift = t - start
-        if shift.abs() <= 600000 {
-          votes.push(shift)
-        }
+        // Every duration match counts, even if the shift cannot be applied.
+        votes.push(t - start)
       }
     }
   }
@@ -31,15 +29,22 @@ pub fn suggest_delay(source : Array[Cue], target : Array[Cue]) -> Int32? {
     return None
   }
   votes.sort()
-  let median = votes[votes.length() / 2]
+  // In half-milliseconds the even midpoint is exact. An SRT clock
+  // has two hour digits, so doubling a valid shift fits in Int32.
+  let n = votes.length()
+  let center2 = votes[(n - 1) / 2] + votes[n / 2]
+  if center2.abs() > 1200000 {
+    return None
+  }
   let mut support = 0
   for shift in votes {
-    if (shift - median).abs() <= 40 {
+    if (2 * shift - center2).abs() <= 80 {
       support += 1
     }
   }
-  if support >= 3 && 2 * support > votes.length() {
-    Some(median)
+  if support >= 3 && 2 * support > n {
+    // Round only the final suggestion, symmetrically toward zero.
+    Some(center2 / 2)
   } else {
     None
   }

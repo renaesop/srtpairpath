@@ -49,7 +49,7 @@ if report.errors.is_empty() {
 ```
 
 - `inspect_tracks` returns an Audit with parsed tracks, errors, ordered pairs, cost and optional clock suggestion. Errors suppress alignment. Each valid cue ID is consumed exactly once.
-- `suggest_delay` matches cue durations that are unique on both sides. At least three votes and a strict majority within 40 ms of the median are required. With few anchors or different edits the estimate can be absent or wrong. The UI waits for an explicit click to use it.
+- `suggest_delay` matches cue durations that are unique on both sides. At least three matches and a strict majority of all matches must lie within 40 ms of the median shift. A shift outside the allowed delay range still counts in the vote. For an even number of matches the median is the mean of the middle two shifts. The estimator checks support before rounding toward zero, so exchanging the tracks reverses the sign of the suggested correction. A median beyond ±600,000 ms produces no suggestion. With few anchors or different edits the estimate can be absent or wrong. The UI waits for an explicit click to use it.
 - `audit` is the JSON bridge exported to JavaScript. Both interfaces use the same MoonBit parser and aligner. The front ends add the requested tolerance to the report.
 
 ## Alignment and boundaries
