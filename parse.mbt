@@ -102,20 +102,21 @@ fn read_track(raw : String, track : String) -> Track {
       continue
     }
     let text = StringBuilder()
-    let mut merged = false
+    let mut arrow_line = 0
     for j in (first + 2)..<i {
       if j > first + 2 {
         text.write_char('\n')
       }
       if lines[j].contains("-->") {
-        merged = true
+        arrow_line = j + 1
+        break
       }
       text.write_stringview(lines[j])
     }
-    if merged {
+    if arrow_line > 0 {
       errors.push({
         track,
-        line: first + 3,
+        line: arrow_line,
         reason: "unexpected_arrow_in_text",
       })
       continue

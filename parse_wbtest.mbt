@@ -35,9 +35,31 @@ test "no silent merge on missing separator or out-of-order blocks" {
     "7\n00:00:01,000 --> 00:00:02,000\na\n8\n00:00:03,000 --> 00:00:04,000\nb", "A",
   )
   assert_eq(x.errors[0].reason, "unexpected_arrow_in_text")
+  assert_eq(x.errors[0].line, 5)
   let y = read_track(
     "7\n00:00:05,000 --> 00:00:06,000\na\n\n8\n00:00:03,000 --> 00:00:04,000\nb",
     "A",
   )
   assert_eq(y.errors[0].reason, "non_monotone_start")
+}
+
+///|
+test "first extra arrow reports its own physical line in the second block" {
+  let report = read_track(
+    "\u{feff}1\r\n00:00:00,010 --> 00:00:00,050\r\n船\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,000\r\n岸\r\n灯\r\n3\r\n00:00:03,000 --> 00:00:04,000\r\na --> b",
+    "target",
+  )
+  assert_eq(report.cues.length(), 1)
+  assert_eq(report.errors.length(), 1)
+  assert_eq(report.errors[0].track, "target")
+  assert_eq(report.errors[0].line, 10)
+  assert_eq(report.errors[0].reason, "unexpected_arrow_in_text")
+}
+
+///|
+test "literal arrows at the start of subtitle text and after bare CR" {
+  let a = read_track("1\r00:00:01.000 --> 00:00:02.000\ra --> b", "A")
+  assert_eq(a.errors[0].line, 3)
+  let b = read_track("1\r00:00:01.000 --> 00:00:02.000\rnormal\ra --> b", "A")
+  assert_eq(b.errors[0].line, 4)
 }
